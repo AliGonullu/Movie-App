@@ -1,0 +1,200 @@
+.MovieCardBox {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    margin: 6px;
+}
+
+.DiscardFavButton,
+.FavButton {
+    opacity: 0;
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    z-index: 2;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(25, 25, 25, 0.1);
+    border: none;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    color: #ff5e8e;
+    backdrop-filter: blur(5px);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.FavButton:hover {
+    transform: scale(1.15);
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.DiscardFavButton {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    z-index: 2;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(25, 25, 25, 0.1);
+    border: none;
+    border-radius: 50%;
+    font-size: 22px;
+    cursor: pointer;
+    color: #ff5e8e;
+    backdrop-filter: blur(5px);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.DiscardFavButton:hover {
+    transform: scale(1.15);
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.MovieCard {
+    position: relative;
+    width: 220px;
+    background-color: #111;
+    border-radius: 10px;
+    overflow: hidden;
+    text-decoration: none;
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.MovieCard:hover {
+    transform: scale(1.02);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.5);
+}
+
+.MovieCardPoster {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    display: block;
+}
+
+.MovieCardOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6) 30%, rgba(0, 0, 0, 0.95) 90%);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 15px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.MovieCardOverlay>div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.MovieCard:hover .MovieCardOverlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+.MovieCard:hover .FavButton {
+    opacity: 1;
+    visibility: visible;
+}
+
+.MovieCard:hover .DiscardFavButton {
+    opacity: 1;
+    visibility: visible;
+}
+
+.MovieCardTopInfo {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.MovieCardDate,
+.MovieCardRate {
+    align-items: center;
+    margin-top: 60%;
+    margin-bottom: 3px;
+    background-color: rgba(0, 0, 0, 0.75);
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+}
+
+.MovieCardName {
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 8px;
+    text-align: center;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.MovieCardDescription {
+    font-size: 13px;
+    font-style: italic;
+    color: #ddd;
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 6px;
+    border-radius: 6px;
+    line-height: 1.4;
+    overflow-y: auto;
+    max-height: 180px;
+}
+
+.MovieCardDescription::-webkit-scrollbar {
+    width: 0px;
+}
+
+@media (max-width: 480px) {
+    .MovieCard {
+        width: 160px;
+    }
+
+    .MovieCardPoster {
+        height: 240px;
+    }
+
+    .MovieCardOverlay {
+        padding: 10px;
+    }
+
+    .MovieCardDescription {
+        font-size: 12px;
+        max-height: 3.5em;
+    }
+
+    .MovieCardDate,
+    .MovieCardRate {
+        font-size: 12px;
+        padding: 3px 6px;
+    }
+
+    .MovieCardName {
+        font-size: 14px;
+    }
+
+    .FavButton {
+        width: 32px;
+        height: 32px;
+        font-size: 18px;
+        top: 8px;
+        left: 8px;
+    }
+}

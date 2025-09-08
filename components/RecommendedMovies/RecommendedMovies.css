@@ -1,0 +1,81 @@
+.RecommendedMovies {
+    --row-gap: 0.75rem;
+    --row-pad-inline: clamp(12px, 4vw, 32px);
+    --card-min: 120px;
+    --card-max: 180px;
+    --background-dark: #141414;
+    --primary-red: #e50914;
+
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: #e5e5e5;
+}
+
+.RecommendationsText {
+    margin-top: 5%;
+    margin-left: 1%;
+    margin-bottom: 3rem;
+    color: #fff;
+}
+
+.RecommendedMovies .MovieListPage {
+    min-height: 0;
+    padding: 0;
+    background: transparent;
+}
+
+.RecommendedMovies .MovieList.row {
+    display: flex;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: var(--row-gap);
+    padding: 0 var(--row-pad-inline) 12px;
+    align-items: center;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+}
+
+.RecommendedMovies .MovieList.row>* {
+    flex: 0 0 auto;
+    width: clamp(var(--card-min), 14vw, var(--card-max));
+    scroll-snap-align: start;
+}
+
+.RecommendedMovies .MovieList.row img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    display: block;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s ease-in-out;
+}
+
+.RecommendedMovies .MovieList.row img:hover {
+    transform: scale(1.05);
+}
+
+.RecommendedMovies .MovieList.row::-webkit-scrollbar {
+    height: 8px;
+}
+
+.RecommendedMovies .MovieList.row::-webkit-scrollbar-thumb {
+    background: var(--primary-red);
+    border-radius: 4px;
+}
+
+.RecommendedMovies .MovieList.row::-webkit-scrollbar-track {
+    background: var(--background-dark);
+}
+
+@media (max-width: 480px) {
+    .RecommendedMovies {
+        --card-min: 100px;
+        --card-max: 140px;
+    }
+}

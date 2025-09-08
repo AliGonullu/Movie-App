@@ -1,0 +1,121 @@
+:root {
+    --primary-red: #e50914;
+    --primary-red-hover: #f6121d;
+    --background-dark: #14141483;
+    --surface-dark: #222;
+    --text-light: #f5f5f5;
+    --text-muted: #999;
+    --border-color: #333;
+}
+
+.SearchMoviesBox {
+    margin-top: 100px;
+    padding: 3rem 1.5rem;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3rem;
+    background-color: var(--background-dark);
+    min-height: 100vh;
+    border-style: dashed;
+    border-color: #222;
+}
+
+.SearchMovies {
+    display: flex;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.SearchInput {
+    flex-grow: 1;
+    border: none;
+    background-color: var(--surface-dark);
+    color: var(--text-light);
+    padding: 0.9rem 1.2rem;
+    font-size: 1.1rem;
+    transition: box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.SearchInput:focus {
+    outline: none;
+    background-color: #2a2a2a;
+    box-shadow: 0 0 8px rgba(229, 9, 20, 0.5);
+}
+
+.SearchInput::placeholder {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.SearchInputClear {
+    background-color: var(--primary-red);
+    color: var(--text-light);
+    border: none;
+    padding: 0.9rem 1rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.SearchInputClear:hover {
+    background-color: var(--primary-red-hover);
+}
+
+.SearchInputClear:active {
+    transform: scale(0.98);
+}
+
+.SearchResults {
+    width: 100%;
+    max-width: 1280px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1.5rem;
+    padding: 0 1rem;
+}
+
+.SearchResults .MovieCard {
+    background-color: var(--surface-dark);
+    border-radius: 0.5rem;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+}
+
+.SearchResults .MovieCard:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+}
+
+.SearchResults .MovieCard img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .SearchMoviesBox {
+        padding: 2rem 1rem;
+        gap: 2rem;
+    }
+
+    .SearchMovies {
+        max-width: 100%;
+    }
+
+    .SearchInput,
+    .SearchInputClear {
+        font-size: 1rem;
+    }
+
+    .SearchResults {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 1rem;
+    }
+}

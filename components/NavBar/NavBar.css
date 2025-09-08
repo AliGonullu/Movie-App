@@ -1,0 +1,75 @@
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    background-color: #111;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.SiteTitle {
+    font-size: 32px;
+    font-weight: bold;
+    color: #e50914;
+    margin: 0;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.Routes {
+    display: flex;
+    gap: 24px;
+}
+
+.Route {
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+.Route::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    background-color: #e50914;
+    transition: width 0.3s ease;
+}
+
+.Route:hover::after {
+    width: 100%;
+}
+
+.Route:hover {
+    color: #e50914;
+}
+
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px 20px;
+    }
+
+    .Routes {
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 10px;
+    }
+
+    .SiteTitle {
+        font-size: 20px;
+    }
+
+    .Route {
+        font-size: 15px;
+    }
+}

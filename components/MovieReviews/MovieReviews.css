@@ -1,0 +1,67 @@
+.MovieReviews {
+    width: 100%;
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+.ReviewsTitle {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.ReviewsList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.ButtonContainer {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.ReviewButton {
+    background-color: #e50914;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.ReviewButton:hover {
+    background-color: #f40a1b;
+    transform: translateY(-2px);
+}
+
+.ReviewButton:active {
+    transform: translateY(0);
+}
+
+.ReviewButton.close {
+    background-color: #333;
+}
+
+.ReviewButton.close:hover {
+    background-color: #444;
+}
+
+@media (max-width: 600px) {
+    .ReviewButton {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+    }
+}

@@ -1,0 +1,53 @@
+.ChangePageContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    padding: 2rem 0;
+}
+
+.ChangePage {
+    background-color: var(--surface-dark);
+    color: var(--text-light);
+    border: 1px solid var(--border-color);
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.ChangePage:hover {
+    background-color: var(--primary-red);
+    border-color: var(--primary-red);
+}
+
+.ChangePage:active {
+    transform: scale(0.98);
+}
+
+.ChangePage:disabled {
+    background-color: #1a1a1a;
+    color: var(--text-muted);
+    cursor: not-allowed;
+    border-color: #2a2a2a;
+}
+
+@media (max-width: 768px) {
+    .SortMovies {
+        justify-content: center;
+        padding: 1.5rem 1rem 0.5rem;
+    }
+
+    .MovieList {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 0.8rem;
+        padding: 1rem;
+    }
+
+    .ChangePage {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+    }
+}
